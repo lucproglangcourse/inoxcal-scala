@@ -3,14 +3,13 @@ package inoxcal
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 import java.time.LocalDate
-import mainargs.{ParserForMethods, Flag}
+import mainargs.{Flag, ParserForMethods}
 
-/**
- * Tests for the command-line interface: option parsing, argument validation, and the
- * text the application prints. Assertions that involve localized output are compared
- * against a calendar built the same way as the application builds it, so the suite
- * does not depend on the locale of the machine running the tests.
- */
+/** Tests for the command-line interface: option parsing, argument validation, and the text the
+  * application prints. Assertions that involve localized output are compared against a calendar
+  * built the same way as the application builds it, so the suite does not depend on the locale of
+  * the machine running the tests.
+  */
 class InoxcalAppTest extends AnyFunSuite with Matchers:
 
   private val l10n = new LocalizationManager(java.util.Locale.ENGLISH)
@@ -134,7 +133,7 @@ class InoxcalAppTest extends AnyFunSuite with Matchers:
   test("positional and named years should be rejected together"):
     InoxcalApp.validateYearSources(Some(2024), Some(2025), l10n) match
       case Left(message) => message should include("either positionally")
-      case Right(_) => fail("both year forms should have been rejected")
+      case Right(_)      => fail("both year forms should have been rejected")
 
   test("--locale should translate the output"):
     val output = captureOut(

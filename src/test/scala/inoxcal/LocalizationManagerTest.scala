@@ -60,8 +60,7 @@ class LocalizationManagerTest extends AnyFunSuite with Matchers:
     for manager <- Seq(english, spanish, french) do
       for month <- Calendar.MinMonth to Calendar.MaxMonth do
         manager.getMonthName(month) should not be empty
-      for dayOfWeek <- 0 to 6 do
-        manager.getDayName(dayOfWeek) should not be empty
+      for dayOfWeek <- 0 to 6 do manager.getDayName(dayOfWeek) should not be empty
       manager.getHelpDescription should not be empty
       manager.getExamplesText should not be empty
       manager.getInvalidMonthError(0) should not be empty

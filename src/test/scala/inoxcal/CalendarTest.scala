@@ -4,26 +4,25 @@ import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 import java.time.LocalDate
 
-/**
- * Unit tests for the Calendar class. The calendar is pinned to English so that the
- * assertions do not depend on the locale of the machine running the tests.
- */
+/** Unit tests for the Calendar class. The calendar is pinned to English so that the assertions do
+  * not depend on the locale of the machine running the tests.
+  */
 class CalendarTest extends AnyFunSuite with Matchers:
 
   val calendar = Calendar.withLanguage("en")
 
   test("getDaysInMonth should return correct number of days"):
-    calendar.getDaysInMonth(2024, 1) shouldBe 31  // January
-    calendar.getDaysInMonth(2024, 2) shouldBe 29  // February (leap year)
-    calendar.getDaysInMonth(2023, 2) shouldBe 28  // February (non-leap year)
-    calendar.getDaysInMonth(2024, 4) shouldBe 30  // April
+    calendar.getDaysInMonth(2024, 1) shouldBe 31 // January
+    calendar.getDaysInMonth(2024, 2) shouldBe 29 // February (leap year)
+    calendar.getDaysInMonth(2023, 2) shouldBe 28 // February (non-leap year)
+    calendar.getDaysInMonth(2024, 4) shouldBe 30 // April
     calendar.getDaysInMonth(2024, 12) shouldBe 31 // December
 
   test("isLeapYear should correctly identify leap years"):
-    calendar.isLeapYear(2024) shouldBe true   // Divisible by 4
-    calendar.isLeapYear(2023) shouldBe false  // Not divisible by 4
-    calendar.isLeapYear(1900) shouldBe false  // Divisible by 100 but not 400
-    calendar.isLeapYear(2000) shouldBe true   // Divisible by 400
+    calendar.isLeapYear(2024) shouldBe true // Divisible by 4
+    calendar.isLeapYear(2023) shouldBe false // Not divisible by 4
+    calendar.isLeapYear(1900) shouldBe false // Divisible by 100 but not 400
+    calendar.isLeapYear(2000) shouldBe true // Divisible by 400
 
   test("getDayOfWeek should return correct day of week"):
     // January 1, 2024 was a Monday (1)
@@ -47,7 +46,9 @@ class CalendarTest extends AnyFunSuite with Matchers:
     view.weekdays shouldBe Vector(1, 2, 3, 4, 5, 6, 0)
     view.weeks.head.days.head shouldBe None
     view.weeks.head.days(4).map(_.toString) shouldBe Some("2024-03-01")
-    calendar.displayMonth(2024, 3, startingDay = 1, weekNumbers = false) should include("Mo Tu We Th Fr Sa Su")
+    calendar.displayMonth(2024, 3, startingDay = 1, weekNumbers = false) should include(
+      "Mo Tu We Th Fr Sa Su"
+    )
 
   test("week-number rendering should include ISO week numbers"):
     val result = calendar.displayMonth(2024, 3, startingDay = 1, weekNumbers = true)
@@ -80,8 +81,7 @@ class CalendarTest extends AnyFunSuite with Matchers:
 
     // Should contain all days 1-31
     val fullCalendar = result
-    for day <- 1 to 31 do
-      fullCalendar should include(f"$day%2d")
+    for day <- 1 to 31 do fullCalendar should include(f"$day%2d")
 
   test("displayCurrentMonth should work without throwing exceptions"):
     val result = calendar.displayCurrentMonth()
@@ -97,8 +97,7 @@ class CalendarTest extends AnyFunSuite with Matchers:
     val result = calendar.displayYear(2024)
     val monthNames = calendar.getLocalizationManager.getAllMonthNames
 
-    for monthName <- monthNames do
-      result should include(monthName)
+    for monthName <- monthNames do result should include(monthName)
 
   test("displayCurrentYear should work without throwing exceptions"):
     val result = calendar.displayCurrentYear()
@@ -125,7 +124,7 @@ class CalendarTest extends AnyFunSuite with Matchers:
 
   test("edge case: months with 30 vs 31 days"):
     val april = calendar.displayMonth(2024, 4) // 30 days
-    val may = calendar.displayMonth(2024, 5)   // 31 days
+    val may = calendar.displayMonth(2024, 5) // 31 days
 
     april should not include "31"
     may should include("31")

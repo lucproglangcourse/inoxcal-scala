@@ -14,14 +14,17 @@ object CalendarTextRenderer:
     val dayHeader = view.weekdays.map(view.l10n.getDayName).mkString(" ")
     val weekHeader = if view.weekNumbers then s"Wk $dayHeader" else dayHeader
     val rows = view.weeks.map { week =>
-      val dayCells = week.days.map(_.map(date => f"${date.getDayOfMonth}%2d").getOrElse("  ")).mkString(" ")
+      val dayCells =
+        week.days.map(_.map(date => f"${date.getDayOfMonth}%2d").getOrElse("  ")).mkString(" ")
       if view.weekNumbers then f"${week.weekNumber.getOrElse(0)}%2d $dayCells" else dayCells
     }
     (Vector(header, weekHeader) ++ rows).mkString("\n")
 
   def renderMonthColored(view: MonthView): String =
     val lines = Vector.newBuilder[Line]
-    lines += Line.from(Span.styled(s"    ${view.monthName} ${view.year}", Style.create().cyan().bold()))
+    lines += Line.from(
+      Span.styled(s"    ${view.monthName} ${view.year}", Style.create().cyan().bold())
+    )
     val dayHeader = view.weekdays.map(view.l10n.getDayName).mkString(" ")
     val weekHeader = if view.weekNumbers then s"Wk $dayHeader" else dayHeader
     lines += Line.from(Span.styled(weekHeader, Style.create().bold()))
@@ -45,7 +48,13 @@ object CalendarTextRenderer:
     text.lines().toArray.map(_.asInstanceOf[Line]).map(renderLine).mkString("\n")
 
   private def renderLine(line: Line): String =
-    line.spans().toArray.map(_.asInstanceOf[Span]).map { span =>
-      val ansi = AnsiStringBuilder.styleToAnsi(span.style())
-      if ansi.isEmpty then span.content() else s"$ansi${span.content()}${AnsiStringBuilder.RESET}"
-    }.mkString.stripSuffix(" ")
+    line
+      .spans()
+      .toArray
+      .map(_.asInstanceOf[Span])
+      .map { span =>
+        val ansi = AnsiStringBuilder.styleToAnsi(span.style())
+        if ansi.isEmpty then span.content() else s"$ansi${span.content()}${AnsiStringBuilder.RESET}"
+      }
+      .mkString
+      .stripSuffix(" ")

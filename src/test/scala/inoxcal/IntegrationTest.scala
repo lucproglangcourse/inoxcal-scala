@@ -4,11 +4,10 @@ import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 import java.time.LocalDate
 
-/**
- * Integration tests for complete workflows and the exact formatting produced by the
- * calendar. The calendar is pinned to English so that the expectations do not depend
- * on the locale of the machine running the tests.
- */
+/** Integration tests for complete workflows and the exact formatting produced by the calendar. The
+  * calendar is pinned to English so that the expectations do not depend on the locale of the
+  * machine running the tests.
+  */
 class IntegrationTest extends AnyFunSuite with Matchers:
 
   val calendar = Calendar.withLanguage("en")
@@ -42,8 +41,7 @@ class IntegrationTest extends AnyFunSuite with Matchers:
     firstWeek should include(" 1")
 
     // Should contain all days of March
-    for day <- 1 to 31 do
-      march2024 should include(f"$day%2d")
+    for day <- 1 to 31 do march2024 should include(f"$day%2d")
 
   test("March 2024 should match the golden output documented in the README"):
     val expected = Seq(
@@ -68,8 +66,7 @@ class IntegrationTest extends AnyFunSuite with Matchers:
     lines.count(_.isEmpty) shouldBe 11
 
     val monthNames = l10n.getAllMonthNames
-    for monthName <- monthNames do
-      lines should contain(s"    $monthName 2024")
+    for monthName <- monthNames do lines should contain(s"    $monthName 2024")
 
     val headerIndexes = monthNames.map(monthName => lines.indexOf(s"    $monthName 2024"))
     headerIndexes shouldBe headerIndexes.sorted
@@ -128,16 +125,15 @@ class IntegrationTest extends AnyFunSuite with Matchers:
     InoxcalApp.validateYear(Calendar.MaxYear, l10n).isRight shouldBe true
 
     // Leap year edge cases
-    calendar.isLeapYear(2000) shouldBe true  // Divisible by 400
+    calendar.isLeapYear(2000) shouldBe true // Divisible by 400
     calendar.isLeapYear(1900) shouldBe false // Divisible by 100 but not 400
-    calendar.isLeapYear(2004) shouldBe true  // Divisible by 4
+    calendar.isLeapYear(2004) shouldBe true // Divisible by 4
     calendar.isLeapYear(2003) shouldBe false // Not divisible by 4
 
   test("days in month calculation for all months"):
     val expectedDays = Array(31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31) // 2024 is leap year
 
-    for month <- 1 to 12 do
-      calendar.getDaysInMonth(2024, month) shouldBe expectedDays(month - 1)
+    for month <- 1 to 12 do calendar.getDaysInMonth(2024, month) shouldBe expectedDays(month - 1)
 
     // Non-leap year February
     calendar.getDaysInMonth(2023, 2) shouldBe 28
