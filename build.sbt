@@ -8,7 +8,7 @@ lazy val root = (project in file("."))
   .settings(
     // Project metadata and Scala compiler policy.
     name := "inoxcal",
-    scalaVersion := "3.8.4",
+    scalaVersion := "3.9.0",
     scalacOptions ++= Seq(
       "-deprecation",
       "-feature",
@@ -30,10 +30,14 @@ lazy val root = (project in file("."))
     Compile / mainClass := Some("inoxcal.InoxcalApp"),
     executableScriptName := "inoxcal",
     Universal / packageName := s"inoxcal-${version.value}",
-    Universal / mappings ++= Seq(
-      (baseDirectory.value / "README.md") -> "README.md",
-      (baseDirectory.value / "LICENSE") -> "LICENSE"
-    ),
+    Universal / mappings ++= {
+      val converter = fileConverter.value
+      val base = baseDirectory.value
+      Seq(
+        converter.toVirtualFile((base / "README.md").toPath) -> "README.md",
+        converter.toVirtualFile((base / "LICENSE").toPath) -> "LICENSE"
+      )
+    },
 
     // Run tests with a pinned locale so output assertions do not depend on the
     // machine running them (see doc/ai/20260930_RemediationPlan.md).
