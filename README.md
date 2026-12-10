@@ -332,7 +332,7 @@ src/
     └── IntegrationTest.scala           # Integration tests and exact output snapshots
 ```
 
-Build files: `build.sbt`, `scala.sbt` (compiler options), `project/plugins.sbt`
+Build files: `build.sbt` (including compiler options), `project/plugins.sbt`
 and `project/build.properties` (pinned sbt version). CI runs
 `coverage test coverageReport` on JDK 25; `doc/ai/` holds the AI transcripts and
 the remediation plan (`doc/ai/20260930_RemediationPlan.md`).
