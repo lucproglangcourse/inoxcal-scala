@@ -13,15 +13,18 @@ lazy val root = (project in file("."))
       "-deprecation",
       "-feature",
       "-unchecked",
-      "-Wvalue-discard",
       "-language:strictEquality",
+      "-Wunused:all",
+      "-Wvalue-discard",
+      "-Wnonunit-statement",
       "-Yexplicit-nulls",
-      "-Wsafe-init"
+      "-Wsafe-init",
+      "-Werror"
     ),
 
     // Application dependencies.
     libraryDependencies ++= Seq(
-      "org.scalatest" %% "scalatest" % "3.2.19" % Test,
+      "org.scalameta" %% "munit" % "1.2.4" % Test,
       "com.lihaoyi" %% "mainargs" % "0.7.6",
       "dev.tamboui" % "tamboui-core" % "0.5.0"
     ),

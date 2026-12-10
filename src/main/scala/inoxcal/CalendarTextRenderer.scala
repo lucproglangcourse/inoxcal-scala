@@ -7,7 +7,6 @@ import java.util.Arrays
 
 /** Plain and TamboUI-backed renderers for structured calendar data. */
 object CalendarTextRenderer:
-  private val WeekNumberWidth = 2
 
   def renderMonth(view: MonthView): String =
     val header = s"    ${view.monthName} ${view.year}"
