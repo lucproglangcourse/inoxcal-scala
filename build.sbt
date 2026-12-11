@@ -1,4 +1,5 @@
-lazy val releaseVersionCheck = taskKey[Unit]("Validate the release tag against the effective sbt version")
+lazy val releaseVersionCheck =
+  taskKey[Unit]("Validate the release tag against the effective sbt version")
 lazy val releaseTag = settingKey[String]("Release tag supplied by the release workflow")
 
 import sbtrelease.ReleaseStateTransformations.*
@@ -23,7 +24,7 @@ lazy val root = (project in file("."))
 
     // Application dependencies.
     libraryDependencies ++= Seq(
-      "org.scalameta" %% "munit" % "1.2.4" % Test,
+      "org.scalameta" %% "munit" % "1.3.6" % Test,
       "com.lihaoyi" %% "mainargs" % "0.7.6",
       "dev.tamboui" % "tamboui-core" % "0.5.0"
     ),
